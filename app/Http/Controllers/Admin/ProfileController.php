@@ -50,7 +50,7 @@ class ProfileController extends Controller
             }
 
             // Generate unique filename
-            $fileName = 'admin_' . time() . '.' . $file->getClientOriginalExtension();
+            $fileName = 'admin_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
 
             // Move file
             $file->move($destinationPath, $fileName);

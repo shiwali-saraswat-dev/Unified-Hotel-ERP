@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Admin;
 
+use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 use CommonHelper;
-
 
 class RoomRequest extends FormRequest
 {
@@ -28,7 +28,7 @@ class RoomRequest extends FormRequest
         return [
             // ROOM
             'room_type_id' => 'required|exists:room_types,id',
-            'room_number'  => 'required|max:10|unique:rooms,room_number,' . $this->id,
+            'room_number'  => 'required|max:10|unique:rooms,room_number,'.$this->id,
             'price'        => 'required|decimal:0,2',
             'status'       => 'required|string',
 
@@ -46,30 +46,13 @@ class RoomRequest extends FormRequest
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpg,jpeg,png|max:2048'
         ];
-
-		// if($this->id){
-		// 	$room = [
-        //         'room_type_id' => 'required|integer', 
-        //         'room_number'  => 'required|string|max:10|unique:room_types,name,'.$this->id.',id', 
-        //         'price'        => 'required|numeric|regex:/^\d+(\.\d{1,2})?$/', 
-        //         'status'       => 'nullable|string'
-		// 	];
-		// } else {
-		// 	$room = [
-		// 		'room_type_id' => 'required|integer', 
-        //         'room_number'  => 'required|string|max:10|unique:room_types,name,'.$this->id.',id', 
-        //         'price'        => 'required|numeric|regex:/^\d+(\.\d{1,2})?$/', 
-        //         'status'       => 'nullable|string'
-		// 	];
-		// }
-        // return $room;
     }
 
     public function messages()
     {
         return [
             'room_type_id.required' => 'RoomType is required!',
-            'room_number.required' => 'Room Number is required!',
+            'room_number.required'  => 'Room Number is required!',
         ];
     }
 }

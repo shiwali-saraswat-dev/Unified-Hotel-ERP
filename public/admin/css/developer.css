@@ -22,6 +22,9 @@ select.form-select {
 
 .icon {
     font-size: 1.5rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
 }
 
 .edit_icon{
@@ -73,16 +76,25 @@ table.custom-table {
     display: none !important;
 }
 
+
+/* Sidebar accordion panel visibility */
+.sidebar-collapse { 
+    display: none; 
+}
+.sidebar-collapse.show { 
+    display: block; 
+}
+ 
+/* Sidebar nav icon colour */
 .sidebar .nav .nav-item .nav-link i {
     color: #b66dff !important;
 }
-
-/* Force sub-menu links to ONLY be active if Laravel says so */
+ 
+/* Sidebar sub-menu inactive link reset */
 .sidebar .nav .sub-menu .nav-item .nav-link:not(.active) {
-    color: #6610f2 !important; /* Your default text color: #aeaeae */
+    color:      #6610f2    !important;
     background: transparent !important;
 }
-
 
 /* Success Toastr - using your success gradient */
 #toast-container > .toast-success {

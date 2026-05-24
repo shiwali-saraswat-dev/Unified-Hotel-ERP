@@ -79,7 +79,9 @@
 
       <div class="container-fluid page-body-wrapper">
         <!-- partial:../../partials/_sidebar.html -->
-        @include('admin.elements.sidebar')
+        @auth('admin')
+          @include('admin.elements.sidebar')
+        @endauth
         <!-- partial -->
         <div class="main-panel">
 

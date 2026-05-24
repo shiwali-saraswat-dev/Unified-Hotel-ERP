@@ -2,55 +2,66 @@
 
 namespace App\Helpers;
 
-use Illuminate\Database\Eloquent\Builder;
-use Route;
-Use DB;
+use App\Enums\ActiveStatus;
+use App\Enums\AdminRole;
+use App\Enums\RoomStatus;
 
+class CommonHelper
+{
+    // ─── Pagination ───────────────────────────────────────────────────────────
 
-class CommonHelper {
+    /**
+     * Allowed pagination limits shown in the "per page" dropdown.
+     * The FIRST value is the application-wide default — used by getPaginationLimit().
+     * To change the default site-wide, change only this array's first element.
+     */
+    private const LIMIT_OPTIONS = [3, 10, 20, 30, 50, 70, 100];
 
-	const SUPER_ADMIN = "super_admin";
-	const SUB_ADMIN = "sub_admin";
-	const STAFF = "staff";
+    /**
+     * Returns the validated pagination limit for the current request.
+     * Falls back to the first value in LIMIT_OPTIONS when the requested
+     * limit is absent or not in the allowed set.
+     *
+     * Usage in any controller:
+     *   $limit = CommonHelper::getPaginationLimit($request);
+     *   Model::paginate($limit);
+     */
+    public static function getPaginationLimit(?\Illuminate\Http\Request $request = null): int
+    {
+        $requested = (int) ($request?->query('limit') ?? 0);
 
-	const ACTIVE = 'Active';
-	const INACTIVE = 'Inactive';
+        return in_array($requested, self::LIMIT_OPTIONS, true)
+            ? $requested
+            : self::LIMIT_OPTIONS[0];
+    }
 
-	const AVAILABLE = 'Available';
-	const BOOKED = 'Booked';
-	const MAINTENANCE = 'Maintenance';
+    /**
+     * Returns limit options as [value => label] for select dropdowns.
+     * Driven by the same LIMIT_OPTIONS array — no duplication.
+     */
+    public static function getLimitOption(): array
+    {
+        return array_combine(
+            array_map('strval', self::LIMIT_OPTIONS),
+            array_map('strval', self::LIMIT_OPTIONS),
+        );
+    }
 
-	public static function getLimitOption(){
-		return [
-			'10' => '10',
-			'20' => '20',
-			'30' => '30',
-			'50' => '50',
-			'70' => '70',
-			'100' => '100'
-		];
-	}
+    // Role options (source of truth = AdminRole enum)
+    public static function getAdminRoleOption(): array
+    {
+        return AdminRole::assignableOptions();
+    }
 
-	public static function getAdminRoleOption(){
-		return [
-			// self::SUPER_ADMIN   => self::SUPER_ADMIN,
-			self::SUB_ADMIN => self::SUB_ADMIN,
-			self::STAFF => self::STAFF
-		];
-	}
+    // Status options (source of truth = ActiveStatus enum)
+    public static function getStatusOption(): array
+    {
+        return ActiveStatus::options();
+    }
 
-	public static function getStatusOption(){
-		return [
-			self::ACTIVE   => self::ACTIVE,
-			self::INACTIVE => self::INACTIVE
-		];
-	}
-
-	public static function getRoomStatusOption(){
-		return [
-			self::AVAILABLE   => self::AVAILABLE,
-			self::BOOKED      => self::BOOKED,
-			self::MAINTENANCE => self::MAINTENANCE
-		];
-	}
+    // Room status options (source of truth = RoomStatus enum)
+    public static function getRoomStatusOption(): array
+    {
+        return RoomStatus::options();
+    }
 }

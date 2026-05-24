@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Admin;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
 
@@ -30,5 +32,15 @@ class AppServiceProvider extends ServiceProvider
 
         // Note: If you ever downgrade to Bootstrap 4, change this to:
         // Paginator::useBootstrapFour();
+
+        // Generic gate — delegates to the Admin model's can() method
+        Gate::define('admin-permission', function (Admin $admin, string $permission) {
+            return $admin->can($permission);
+        });
+
+        // Super admin bypass — runs before every gate check
+        Gate::before(function (Admin $admin, string $ability) {
+            if ($admin->isSuperAdmin()) return true;
+        });
     }
 }

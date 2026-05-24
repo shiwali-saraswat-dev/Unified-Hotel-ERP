@@ -3,37 +3,56 @@
 namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller; // Importing BaseController
 
+use App\Helpers\CommonHelper;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 use App\Models\Contact;
 
+/**
+ * ContactsController
+ *
+ * Manages contact enquiries. Read-only for all roles.
+ *
+ * Permission namespace: 'contacts.*'
+ *
+ * ── Access matrix ────────────────────────────────────────────────────
+ *
+ * index → contacts.view (super_admin, sub_admin, staff)
+ *
+ * No create, edit, delete, or status toggle — contacts are submitted
+ * by frontend users and are read-only in the admin panel.
+ */
 class ContactsController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a paginated listing of contact enquiries.
+     *
+     * All authenticated roles can view contacts (contacts.view).
+     * No mutations available — view only.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\View\View
      */
-    public function index(Request $request)
+    public function index(Request $request): View
     {
-        $records = Contact::query();
+        $this->authorizeAction('contacts.view');
 
-        if($request->query('search')){
-            $records = $records->where(function($q) use ($request) {
-                $q->where('name', 'like', '%'.$request->query('search').'%');
-                $q->where('email', 'like', '%'.$request->query('search').'%');
+        $query = Contact::query();
+
+        if ($search = $request->query('search')) {
+            $query->where(function ($q) use ($search) {
+                // FIX: was using where() + where() (AND) — should be orWhere() (OR)
+                // so searching "john" matches either name OR email
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%");
             });
         }
 
-        $records = $records->paginate(($request->query('limit') ? $request->query('limit'):env('PAGINATION_LIMIT') ));
+        $records = $query
+            ->latest()
+            ->paginate(CommonHelper::getPaginationLimit($request))
+            ->withQueryString();
 
-        return view('admin.contacts.index', ['records' => $records]);
+        return view('admin.contacts.index', compact('records'));
     }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-
 }
