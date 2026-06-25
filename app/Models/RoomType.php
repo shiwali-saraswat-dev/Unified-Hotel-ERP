@@ -15,14 +15,16 @@ class RoomType extends Model
 
     use SoftDeletes;
 
-    // use \Kyslik\ColumnSortable\Sortable;
+    use \Kyslik\ColumnSortable\Sortable;
 
     public $table = "room_types";
 
-    // public $sortable = ['id', 'name', 'description', 'status'];
-
     protected $fillable = [
         'name', 'description', 'status'
+    ];
+
+    public $sortable = [
+        'id', 'name', 'description', 'status', 'created_at', 'updated_at', 'deleted_at'
     ];
 
     protected $dates = ['deleted_at'];

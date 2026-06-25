@@ -85,7 +85,7 @@ class RoomTypesController extends Controller
         }
 
         $records = $query
-            ->latest()
+            ->sortable('id')
             ->paginate(CommonHelper::getPaginationLimit($request))
             ->withQueryString();
 

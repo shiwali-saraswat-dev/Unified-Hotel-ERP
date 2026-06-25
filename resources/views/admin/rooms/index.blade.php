@@ -31,13 +31,13 @@
                     <tr>
                         <th>#</th>
                         <th>Image</th>
-                        <th>Room Type</th>
-                        <th>Room Number</th>
-                        <th>Size (ft)</th>
-                        <th>Capacity</th>
-                        <th>Price</th>
-                        <th>Status</th>
-                        <th>Created</th>
+                        <th>@sortablelink('room_type_id', 'Room Type')</th>
+                        <th>@sortablelink('room_number', 'Room Number')</th>
+                        <th>@sortablelink('size', 'Size (ft)')</th>
+                        <th>@sortablelink('capacity', 'Capacity')</th>
+                        <th>@sortablelink('price', 'Price')</th>
+                        <th>@sortablelink('status', 'Status')</th>
+                        <th>@sortablelink('created_at', 'Created')</th>
                         <th>Action</th>
                     </tr>
                 </thead>

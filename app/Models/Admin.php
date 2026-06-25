@@ -7,6 +7,7 @@ use App\Traits\HasPermissions;
 use App\Traits\HasRoles;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Kyslik\ColumnSortable\Sortable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -33,6 +34,7 @@ class Admin extends Authenticatable
 {
     use HasFactory, Notifiable, SoftDeletes;
     use HasRoles, HasPermissions;
+    use Sortable;
 
     /** Storage path for profile pictures, relative to public/. */
     const PROFILE_PIC_PATH = 'admin/images/profile';
@@ -44,6 +46,10 @@ class Admin extends Authenticatable
     /** @var list<string> */
     protected $fillable = [
         'role', 'name', 'email', 'password', 'profile_pic',
+    ];
+
+    public $sortable = [
+        'id', 'role', 'name', 'email', 'created_at', 'updated_at', 'deleted_at'
     ];
 
     /** @var list<string> */

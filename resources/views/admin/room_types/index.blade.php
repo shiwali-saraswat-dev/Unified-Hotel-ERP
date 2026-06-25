@@ -29,10 +29,10 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Name</th>
-                            <th class="desc-th">Description</th>
-                            <th>Status</th>
-                            <th>Created</th>
+                            <th>@sortablelink('name', 'Name')</th>
+                            <th class="desc-th">@sortablelink('description', 'Description')</th>
+                            <th>@sortablelink('status', 'Status')</th>
+                            <th>@sortablelink('created_at', 'Created')</th>
                             <th>Action</th>
                         </tr>
                     </thead>

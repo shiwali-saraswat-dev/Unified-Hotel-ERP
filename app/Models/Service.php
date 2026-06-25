@@ -15,14 +15,16 @@ class Service extends Model
 
     use SoftDeletes;
 
-    // use \Kyslik\ColumnSortable\Sortable;
+    use \Kyslik\ColumnSortable\Sortable;
 
     public $table = "services";
 
-    // public $sortable = ['id', 'name', 'status'];
-
     protected $fillable = [
         'name', 'status'
+    ];
+
+    public $sortable = [
+        'id', 'name', 'status', 'created_at', 'updated_at', 'deleted_at'
     ];
 
     protected $dates = ['deleted_at'];

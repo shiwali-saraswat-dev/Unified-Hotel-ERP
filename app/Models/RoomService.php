@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Kyslik\ColumnSortable\Sortable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RoomService extends Model
 {
+    use Sortable;
+
     const ACTIVE = 'Active';
     const INACTIVE = 'Inactive';
 
@@ -14,6 +17,10 @@ class RoomService extends Model
 
     protected $fillable = [
         'room_id', 'service_id'
+    ];
+
+    public $sortable = [
+        'id', 'room_id', 'service_id', 'created_at', 'updated_at'
     ];
 
     /**

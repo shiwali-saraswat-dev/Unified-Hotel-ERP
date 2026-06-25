@@ -3,10 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Kyslik\ColumnSortable\Sortable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RoomImage extends Model
 {
+    use Sortable;
+
     const IMAGE_PATH = "admin/images/rooms";
 
     const ACTIVE = 'Active';
@@ -16,6 +19,10 @@ class RoomImage extends Model
 
     protected $fillable = [
         'room_id', 'image'
+    ];
+
+    public $sortable = [
+        'id', 'room_id', 'created_at', 'updated_at'
     ];
 
     // Append custom attribute

@@ -10,19 +10,20 @@ use Illuminate\Database\Eloquent\Relations\{BelongsTo, HasMany, HasOne, BelongsT
 
 class Room extends Model
 {
+    use SoftDeletes;
+    use \Kyslik\ColumnSortable\Sortable;
+
     const ACTIVE = 'Active';
     const INACTIVE = 'Inactive';
 
-    use SoftDeletes;
-
-    // use \Kyslik\ColumnSortable\Sortable;
-
     public $table = "rooms";
-
-    // public $sortable = ['id', 'name', 'description', 'status'];
 
     protected $fillable = [
         'room_type_id', 'room_number', 'price', 'status'
+    ];
+
+    public $sortable = [
+        'id', 'room_type_id', 'room_number', 'price', 'status', 'created_at', 'updated_at', 'deleted_at'
     ];
 
     protected $dates = ['deleted_at'];

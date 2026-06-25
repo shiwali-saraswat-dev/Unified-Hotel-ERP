@@ -27,13 +27,13 @@
                 <table class="table table-striped custom-table">
                     <thead>
                         <tr>
-                            <th> # </th>
-                            <th> Profile Pic </th>
-                            <th> Role </th>
-                            <th> Name </th>
-                            <th> Email </th>
-                            <th> Created </th>
-                            <th> Action </th>
+                            <th>#</th>
+                            <th>Profile Pic</th>
+                            <th>@sortablelink('role', 'Role')</th>
+                            <th>@sortablelink('name', 'Name')</th>
+                            <th>@sortablelink('email', 'Email')</th>
+                            <th>@sortablelink('created_at', 'Created')</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody>

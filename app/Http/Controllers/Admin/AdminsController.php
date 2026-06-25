@@ -79,7 +79,7 @@ class AdminsController extends Controller
             });
         }
 
-        $records = $query->latest()
+        $records = $query->sortable('id')
                          ->paginate(CommonHelper::getPaginationLimit($request))
                          ->withQueryString();
 

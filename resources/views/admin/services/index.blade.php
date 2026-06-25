@@ -25,9 +25,9 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Service Name</th>
-                            <th>Status</th>
-                            <th>Created</th>
+                            <th>@sortablelink('name', 'Service Name')</th>
+                            <th>@sortablelink('status', 'Status')</th>
+                            <th>@sortablelink('created_at', 'Created')</th>
                             <th>Action</th>
                         </tr>
                     </thead>

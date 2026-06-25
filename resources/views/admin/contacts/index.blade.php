@@ -17,10 +17,10 @@
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Message</th>
-                            <th>Created</th>
+                            <th>@sortablelink('name', 'Name')</th>
+                            <th>@sortablelink('email', 'Email')</th>
+                            <th>@sortablelink('message', 'Message')</th>
+                            <th>@sortablelink('created_at', 'Created')</th>
                         </tr>
                     </thead>
                     <tbody>
